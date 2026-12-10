@@ -8,12 +8,12 @@
   <meta name="theme-color" content="#2d4a2b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <link id="site-icon" rel="icon" type="image/jpeg" href="./AISelect-20261129-005657-Gallery.jpg" />
-  <link id="apple-icon" rel="apple-touch-icon" href="./AISelect-20261129-005657-Gallery.jpg" />
+  <link id="site-icon" rel="icon" type="image/jpeg" href="./AISelect_20261129_005657_Gallery.jpg" />
+  <link id="apple-icon" rel="apple-touch-icon" href="./AISelect_20261129_005657_Gallery.jpg" />
   <link id="pwa-manifest" rel="manifest" />
   <script>
     (function () {
-      const iconUrl = "./AISelect-20261129-005657-Gallery.jpg";
+      const iconUrl = "./AISelect_20261129_005657_Gallery.jpg";
       const siteIcon = document.getElementById("site-icon");
       const appleIcon = document.getElementById("apple-icon");
       if (siteIcon) siteIcon.href = iconUrl;
@@ -200,13 +200,20 @@
           </span>
         </div>
 
-        <!-- गोल लोगो (Local GitHub File) -->
+        <!-- गोल लोगो (Local GitHub File with Fallback) -->
         <div class="flex flex-col items-center shrink-0 select-none">
-          <img
-            src="./AISelect-20261129-005657-Gallery.jpg"
-            alt="हो शब्दकोश लोगो"
-            class="w-16 h-16 rounded-full object-cover border-2 border-forest-600 dark:border-ochre-400 shadow-md bg-white"
-          />
+          <div class="relative w-16 h-16 rounded-full border-2 border-forest-600 dark:border-ochre-400 shadow-md overflow-hidden bg-gradient-to-br from-forest-800 to-forest-600 flex items-center justify-center">
+            <img
+              src="./AISelect_20261129_005657_Gallery.jpg"
+              alt="हो शब्दकोश लोगो"
+              draggable="false"
+              class="w-full h-full rounded-full object-cover block"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <div class="hidden w-full h-full items-center justify-center text-ochre-300 wc-glyph text-2xl font-bold">
+              𑢹𑣉
+            </div>
+          </div>
           <span class="mt-1 text-[11px] font-bold text-stone-500 dark:text-stone-400 whitespace-nowrap leading-tight">
             हो शब्दकोश
           </span>
@@ -214,6 +221,7 @@
       </div>
     </div>
   </header>
+
 
 
   <!-- ==================== MAIN CONTENT ==================== -->
